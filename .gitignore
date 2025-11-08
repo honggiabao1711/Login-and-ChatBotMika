@@ -1,0 +1,13 @@
+# Visual Studio files
+.vs/
+*.vsidx
+*.user
+*.suo
+*.db
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Streamlit secrets (an toàn)
+.streamlit/secrets.toml
