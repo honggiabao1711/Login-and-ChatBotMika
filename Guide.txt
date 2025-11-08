@@ -1,0 +1,82 @@
+# Mini Travel Chat App
+
+Ứng dụng web **Streamlit + Firebase + AI** giúp người dùng tạo lịch trình du lịch và chat với Mika (AI assistant).
+
+---
+
+## 1️⃣ Yêu cầu trước khi chạy
+
+- Máy tính có **Python >= 3.9**  
+- Kết nối Internet để cài thư viện và truy cập Firebase / Hugging Face  
+- **Không cần tạo tài khoản Firebase hay Hugging Face**, các thông tin đã có sẵn trong `secrets.toml`  
+
+> File `secrets.toml` trong project đã chứa toàn bộ cấu hình Firebase và Hugging Face. Chỉ cần giữ nguyên file này để app chạy.
+
+---
+
+## 2️⃣ Clone project
+
+Mở terminal và chạy:
+
+```bash
+git clone <LINK_REPO_CỦA_BẠN>
+cd <THƯ_MỤC_PROJECT>
+3️⃣ Tạo môi trường Python (tùy chọn nhưng khuyến nghị)
+bash
+Sao chép mã
+python -m venv venv
+Kích hoạt môi trường:
+
+Windows:
+
+bash
+Sao chép mã
+venv\Scripts\activate
+Mac / Linux:
+
+bash
+Sao chép mã
+source venv/bin/activate
+4️⃣ Cài các thư viện cần thiết
+bash
+Sao chép mã
+pip install streamlit pyrebase4 firebase-admin requests transformers
+streamlit → để chạy giao diện web
+
+pyrebase4 → đăng nhập Firebase
+
+firebase-admin → quản lý cơ sở dữ liệu Firestore
+
+requests → gửi request đến AI server
+
+transformers → nếu dùng Hugging Face AI models
+
+App sẽ tự dùng các key và token trong secrets.toml để kết nối Firebase và Hugging Face.
+
+5️⃣ Chạy ứng dụng
+Trong terminal, chạy lệnh:
+
+bash
+Sao chép mã
+streamlit run app.py
+Mở trình duyệt tại http://localhost:8501
+
+Giao diện sẽ hiển thị Login / Register
+
+Bạn có thể đăng nhập bằng tài khoản Firebase mẫu có trong secrets.toml.
+
+6️⃣ Sử dụng ứng dụng
+Đăng ký / đăng nhập (có sẵn tài khoản mẫu nếu không muốn tạo mới)
+
+Chat với Mika (AI assistant)
+
+Điền form gợi ý lịch trình:
+
+Điền Origin, Destination, Start, End
+
+Chọn Interests và Pace
+
+Nhấn Generate itinerary → AI sẽ tạo lịch trình chi tiết theo ngày
+
+Xem / xóa chat: Chat được lưu trên Firestore nếu đã đăng nhập
+
